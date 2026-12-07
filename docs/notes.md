@@ -1,25 +1,65 @@
 # 📔 Molecular Dynamics Learning Journal
 
-## Day 1: GROMACS Fundamentals and System Preparation
+## Day 1: GROMACS Fundamentals & System Preparation
 
 ### 🎯 Objective
-Understand GROMACS file structures (.mdp, .top, .gro) and complete the initial system preparation pipeline (solvation, ionization, energy minimization) based on the Lemkul GROMACS tutorial.
+Understand GROMACS file structures and complete the initial system preparation (solvation, ionization, energy minimization) for the CI2 protein.
 
 ### 📚 Theoretical Learnings
-- **Force Field (amber99sb-ildn):** A mathematical model defining atomic interactions. We use AMBER99SB-ILDN, optimized for proteins, paired with the TIP3P water model.
-- **pdb2gmx:** Converts raw PDB files into GROMACS format, adding missing hydrogens (`-ignh`) and generating the topology (`topol.top`).
-- **Periodic Boundary Conditions (PBC):** We defined a dodecahedron box (`-bt dodecahedron`) with a 1.0 nm distance (`-d 1.0`) from the protein to the edge. This saves computational resources compared to a cubic box while preventing the protein from interacting with its own periodic image.
-- **Solvation & Ionization:** `gmx solvate` fills the box with water. `gmx genion` replaces water molecules with Na+ and Cl- ions to neutralize the system and achieve a physiological salt concentration (0.15 M NaCl).
-- **Energy Minimization (EM):** Before running dynamics, we must remove steric clashes. Using the `steep` (steepest descent) integrator, the system's potential energy is minimized. Success is indicated by a negative Potential Energy (\(E_{pot}\)) and a Maximum Force (\(F_{max}\)) below 1000 kJ mol⁻¹ nm⁻¹.
+- **Force Field (amber99sb-ildn):** Defines all bonded and non-bonded interactions. Optimized for proteins, paired with TIP3P water.
+- **pdb2gmx:** Converts raw PDB to GROMACS format, adds missing hydrogens (`-ignh`), and generates topology.
+- **Periodic Boundary Conditions (PBC):** Dodecahedron box (`-bt dodecahedron`) with 1.0 nm solute-box distance saves water molecules compared to a cube.
+- **Energy Minimization (EM):** Removes steric clashes using the steepest descent algorithm. Success: negative potential energy and `Fmax < 1000 kJ mol⁻¹ nm⁻¹`.
 
 ### 💻 Implementation Steps
-1. Wrote 5 GROMACS parameter files (`.mdp`) for ions, minimization, NVT, NPT, and production.
-2. Downloaded the CI2 protein structure (PDB: 2CI2, 83 amino acids - chosen for low RAM footprint).
-3. Wrote `01_prepare_systems.sh` to automate topology generation, box definition, solvation, ionization, and minimization.
-4. Executed the script for `system_A`.
+1. Wrote 5 GROMACS parameter files: `ions.mdp`, `minim.mdp`, `nvt.mdp`, `npt.mdp`, `production.mdp`.
+2. Downloaded CI2 (PDB: 2CI2, 83 aa).
+3. Wrote `01_prepare_systems.sh` to automate pdb2gmx, editconf, solvate, genion, and EM.
+4. Ran the script for `system_A`.
 
-### ❓ Notes & Questions
-- Setting `nstxout-compressed = 10000` (every 20 ps) in production.mdp is crucial to prevent trajectory files from becoming too large for an 8GB RAM machine.
-- Next step: Run the production MD and initiate the CADD pipeline.
+### 📊 Results
+Steepest Descents converged to Fmax < 1000 in 759 steps
+Potential Energy  = -3.1290841e+05
+Maximum force     =  9.9224219e+02
+
+### ❓ Notes
+- `nstxout-compressed = 10000` (20 ps) keeps trajectory files manageable for 8GB RAM.
+- **Lesson Learned:** Relative paths (`../../data/`) broke when the script was run from `scripts/`. Fixed by computing `PROJECT_ROOT` dynamically with `BASH_SOURCE`.
 
 ### ✅ Status: Day 1 Completed.
+
+---
+
+## Day 2: Production MD Initiation
+
+### 🎯 Objective
+Run NVT and NPT equilibrations, then launch the 100 ns production MD in the background while working on the CADD pipeline.
+
+### 📚 Theoretical Learnings
+- **NVT Equilibration:** Constant Number, Volume, Temperature. Uses V-rescale thermostat to reach 300 K. Position restraints (`-DPOSRES`) keep the protein stable while solvent equilibrates.
+- **NPT Equilibration:** Constant Number, Pressure, Temperature. Uses Parrinello-Rahman barostat to reach 1 bar and correct density.
+- **Background Jobs:** Used `nohup` to run GROMACS in the background, allowing parallel work on CADD.
+
+### 💻 Implementation Steps
+1. Wrote `02_run_replicas.sh` to automate NVT → NPT → Production MD.
+2. Launched the simulation:
+   nohup ./02_run_replicas.sh system_A > run_system_A.log 2>&1 &
+3. Monitored progress with `tail -f run_system_A.log`.
+
+### 📊 Results
+- NVT completed successfully.
+- NPT completed successfully.
+- Production MD started: **50,000,000 steps (100 ns)**.
+- Estimated completion: **~3 days** (CPU-only execution on Apple Silicon).
+
+### ❓ Notes
+- Mac must remain plugged in and awake for the simulation to continue.
+- While MD runs, CADD case study (GSK-3β) was initiated.
+
+### ✅ Status: Day 2 Completed.
+
+---
+
+## Day 3 (Parallel): CADD Redocking Validation
+- See CADD repo (`cadd-docking-pipeline`) for details.
+- Summary: Redocking RMSD = 0.10 Å. Protocol validated.
