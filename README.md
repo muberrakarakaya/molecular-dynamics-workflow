@@ -2,14 +2,28 @@
 
 A reproducible pipeline for setting up, running, and analyzing molecular dynamics simulations using GROMACS and MDAnalysis.
 
+## Project Overview
+This repository contains a complete workflow for simulating a soluble globular protein (Chymotrypsin Inhibitor 2, CI2, PDB: 2CI2). The goal is to demonstrate a robust MD pipeline, from system preparation to trajectory analysis.
+
 ## Project Status
-- [x] **Day 1:** GROMACS parameters and system preparation (Minimization).
-- [ ] **Day 2:** Production MD and CADD pipeline initiation.
-- [ ] **Day 3:** Redocking validation.
-- [ ] **Day 4:** Virtual screening.
-- [ ] **Day 5:** MD Analysis and ADMET filtering.
-- [ ] **Day 6:** Second case study (IDO1) and MD validation.
-- [ ] **Day 7:** Statistics, visualization, and final documentation.
+- [x] Day 1: GROMACS parameters and system preparation (Energy Minimization).
+- [x] Day 2: NVT/NPT Equilibration and launch of 100 ns Production MD.
+- [ ] Day 3: Trajectory Analysis (RMSD, RMSF, PCA) - Pending simulation completion.
+- [ ] Day 4: Replica comparison and statistical analysis.
+
+## Simulation Details
+- Protein: CI2 (83 amino acids, PDB: 2CI2)
+- Force Field: AMBER99SB-ILDN
+- Water Model: TIP3P
+- Box: Dodecahedron, 1.0 nm solute-box distance
+- Ions: 0.15 M NaCl (neutralized)
+- Production: 100 ns (50,000,000 steps, 2 fs timestep)
+
+## Current Results
+- Energy Minimization: Converged with Fmax < 1000 in 759 steps.
+- Equilibration: NVT and NPT completed successfully.
+- Production MD: Currently running. Estimated completion: ~3 days.
+- Stability Check (at ~30 ns): Backbone RMSD ~0.10 nm, Radius of Gyration (Rg) ~1.16 nm. The protein is highly stable and compact.
 
 ## Requirements
 - GROMACS (2020 or newer)
@@ -17,9 +31,15 @@ A reproducible pipeline for setting up, running, and analyzing molecular dynamic
 - Conda (for environment management)
 
 ## Setup Instructions
-1. Clone this repository: `git clone <your-repo-url>`
-2. Create the Conda environment: `conda env create -f environment.yml`
-3. Activate the environment: `conda activate cadd-md-env`
-4. Navigate to the `scripts/` directory and run the preparation script.
+1. Clone this repository: git clone <your-repo-url>
+2. Create the Conda environment: conda env create -f environment.yml
+3. Activate the environment: conda activate cadd-md-env
+4. Navigate to the scripts/ directory.
 
 ## Usage
+To prepare a system:
+    cd scripts/
+    ./01_prepare_systems.sh 2CI2.pdb system_A
+
+To run equilibration and production (in the background):
+    nohup ./02_run_replicas.sh system_A > run_system_A.log 2>&1 &
