@@ -63,3 +63,30 @@ Run NVT and NPT equilibrations, then launch the 100 ns production MD in the back
 ## Day 3 (Parallel): CADD Redocking Validation
 - See CADD repo (`cadd-docking-pipeline`) for details.
 - Summary: Redocking RMSD = 0.10 Å. Protocol validated.
+
+---
+
+## 13 December 2026: system_B Production MD Started
+
+### Completed Tasks
+- Created I56V and D64A mutants using PyMOL Mutagenesis Wizard.
+- Identified residue numbering discrepancy in PDB 2CI2: literature I57 corresponds to PDB ILE56. Literature D54 has no direct counterpart; D64 selected as surface-exposed alternative.
+- Energy minimization successful for both systems:
+  - system_B (I56V): Fmax = 890.2, Potential Energy = -2.794 × 10^5 kJ/mol, 542 steps
+  - system_C (D64A): Fmax = 986.8, Potential Energy = -2.800 × 10^5 kJ/mol, 632 steps
+
+### Simulation Status
+- system_B production MD: 100 ns, started 13 December ~19:00
+- Estimated completion: 16 December ~06:00
+- caffeinate process (PID 49169) prevents macOS sleep during simulation
+
+### Key Notes
+- Residue numbering in PDB 2CI2 differs from literature: I57 (literature) = ILE56 (PDB).
+- I56V: hydrophobic core mutation, expected to destabilize protein.
+- D64A: surface-exposed mutation, expected to have minimal structural impact.
+
+### Next Steps
+- [ ] 16 December: Run final_analysis_v3.py on system_B trajectory
+- [ ] 16 December: Start system_C simulation
+- [ ] Compare system_A (WT) vs system_B (I56V) RMSD, RMSF, PCA
+- [ ] Write scientific report with all three systems
