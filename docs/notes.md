@@ -90,3 +90,35 @@ Run NVT and NPT equilibrations, then launch the 100 ns production MD in the back
 - [ ] 16 December: Start system_C simulation
 - [ ] Compare system_A (WT) vs system_B (I56V) RMSD, RMSF, PCA
 - [ ] Write scientific report with all three systems
+
+---
+
+## 16 December 2026: system_B (I56V) Final Analysis
+
+### Simulation Complete
+- system_B (I56V) production MD: 100 ns completed successfully
+- Estimated finish: 16 December 15:29
+
+### Results (GROMACS-validated)
+| Metric | system_A (WT) | system_B (I56V) |
+|--------|---------------|-----------------|
+| Mean RMSD | 0.125 +/- 0.027 nm | 0.121 +/- 0.017 nm |
+| Max RMSD | 0.201 nm | 0.191 nm |
+| Mean RMSF | 0.076 nm | 0.075 nm |
+| Max RMSF | 0.375 nm (Res 19) | 0.312 nm (Res 19) |
+| PC1 variance | 12.0% | 10.7% |
+| PC2 variance | 6.5% | 7.4% |
+
+### Key Observation
+I56V mutation did NOT destabilize CI2 at 300 K over 100 ns. Both systems show nearly identical global stability metrics.
+
+### Interpretation
+- I56V is a conservative mutation (Ile -> Val, hydrophobic to hydrophobic).
+- 100 ns may be too short to observe subtle destabilization effects.
+- Destabilization events typically manifest at microsecond timescales or at higher temperatures.
+- The temperature series (350 K, 400 K) will provide crucial contrast.
+
+### Next Step
+- Start system_C (D64A) simulation
+- Compare all three systems at 300 K
+- If no difference, proceed to temperature series (system_D, system_E)
