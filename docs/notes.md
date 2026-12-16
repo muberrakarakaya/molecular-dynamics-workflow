@@ -182,3 +182,19 @@ Verification confirmed:
 Always verify mutant structures after PyMOL mutagenesis — especially when
 creating multiple mutants in the same PyMOL session. The `iterate` command
 is a reliable check.
+
+---
+
+## References
+
+### Molecular Dynamics Software and Analysis Tools
+
+[1] Lemkul, J. A. (2024). Introductory Tutorials for Simulating Protein Dynamics with GROMACS. *Journal of Chemical Information and Modeling*.
+
+[2] GROMACS Documentation - Command-line reference. *GROMACS 2025.3 documentation*, https://manual.gromacs.org/current/user-guide/cmdline.html
+
+[3] GROMACS Documentation - User guide. *GROMACS 2025.3 documentation*, https://manual.gromacs.org/current/user-guide/index.html DOI: 10.5281/zenodo.16992569
+
+### Protein Energy Network Analysis
+
+[4] Serçinoğlu, O., Eke, T. E., and Özbek, P. (2026). i-gRINN: a next-generation web server for protein energy network analysis of heterogeneous biomolecular systems with natural language-based data exploration. *Nucleic Acids Research*, gkag516. https://doi.org/10.1093/nar/gkag516

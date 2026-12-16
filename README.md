@@ -43,3 +43,15 @@ To prepare a system:
 
 To run equilibration and production (in the background):
     nohup ./02_run_replicas.sh system_A > run_system_A.log 2>&1 &
+
+---
+
+## References
+
+### Software and Tutorials
+- Lemkul, J. A. (2024). Introductory Tutorials for Simulating Protein Dynamics with GROMACS. *J. Chem. Inf. Model.*
+- GROMACS Documentation (2025.3). https://manual.gromacs.org/current/user-guide/cmdline.html
+- GROMACS Documentation (2025.3). https://manual.gromacs.org/current/user-guide/index.html (DOI: 10.5281/zenodo.16992569)
+
+### Protein Energy Network Analysis
+- Serçinoğlu, O., Eke, T. E., and Özbek, P. (2026). i-gRINN: a next-generation web server for protein energy network analysis of heterogeneous biomolecular systems with natural language-based data exploration. *Nucleic Acids Research*, gkag516. https://doi.org/10.1093/nar/gkag516
