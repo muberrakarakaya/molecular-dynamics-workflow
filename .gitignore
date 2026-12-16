@@ -21,3 +21,6 @@ Thumbs.db
 .vscode/
 .idea/
 
+
+# i-gRINN raw archives (large, excluded)
+results/grinn/**/*.tar.gz

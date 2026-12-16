@@ -1,0 +1,7 @@
+# Exclude bulky i-gRINN per-frame outputs
+pen_precomputed/
+*.pickle
+*.pdb
+*.xtc
+*.tar.gz
+initialFilter.pkl
