@@ -122,3 +122,33 @@ I56V mutation did NOT destabilize CI2 at 300 K over 100 ns. Both systems show ne
 - Start system_C (D64A) simulation
 - Compare all three systems at 300 K
 - If no difference, proceed to temperature series (system_D, system_E)
+
+---
+
+## 16 December 2026: system_C Preparation (Corrected)
+
+### Critical Bug Caught and Fixed
+During mutation validation, detected that the first system_C preparation was actually a **double mutant (I56V + D64A)** instead of a single D64A mutant. This was caused by performing both mutations in the same PyMOL session.
+
+### Fix Applied
+- Regenerated 2CI2_D64A.pdb with only D64A mutation (verified: ILE 56, ALA 64)
+- Re-prepared system_C from scratch
+
+### Final Verification
+| System | Total atoms | ILE count | Mutation |
+|--------|:---:|:---:|:---|
+| system_A (WT) | 1076 | 6 | — |
+| system_B (I56V) | 1073 | 5 | ILE→VAL (-3) ✅ |
+| system_C (D64A) | 1074 | 6 | ASP→ALA (-2) ✅ |
+
+### Lesson Learned
+Mutation validation requires multiple independent checks:
+1. Residue type at mutation site (CA atom check)
+2. Global residue composition (ILE/ASP/ALA counts)
+3. Total atom count differences (consistent with mutation)
+4. Topology verification (residue name in topol.top)
+
+A single check (mutation site only) can miss unintended changes like double mutations.
+
+### Next Step
+- Launch system_C production MD tomorrow
