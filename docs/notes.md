@@ -152,3 +152,33 @@ A single check (mutation site only) can miss unintended changes like double muta
 
 ### Next Step
 - Launch system_C production MD tomorrow
+
+---
+
+## 16 December 2026: system_C Double Mutant Bug — Caught and Fixed
+
+### What Happened
+During preparation for the system_C simulation, a critical bug was discovered:
+the mutant PDB file (2CI2_D64A.pdb) originally contained **both** mutations
+(I56V and D64A), making it a double mutant rather than the intended single-point mutant.
+
+### How It Was Discovered
+Inspecting residue 56 and 64 with PyMOL `iterate` commands revealed that
+2CI2_D64A.pdb had VAL at position 56 (should have been ILE).
+
+### Fix Applied
+The PDB was regenerated in PyMOL with only the D64A mutation.
+Verification confirmed:
+- 2CI2_D64A.pdb: position 56 = ILE (WT), position 64 = ALA (mutant) ✓
+- 2CI2_I56V.pdb: position 56 = VAL (mutant), position 64 = ASP (WT) ✓
+
+### Impact on Simulations
+- No system_C production MD was run on the incorrect structure.
+- System_C simulation will start on 17 December with the corrected single-mutant PDB.
+- A re-verification of the minimization output (em.gro) is planned to confirm
+  the corrected PDB was used.
+
+### Lesson Learned
+Always verify mutant structures after PyMOL mutagenesis — especially when
+creating multiple mutants in the same PyMOL session. The `iterate` command
+is a reliable check.
