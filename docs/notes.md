@@ -198,3 +198,25 @@ is a reliable check.
 ### Protein Energy Network Analysis
 
 [4] Serçinoğlu, O., Eke, T. E., and Özbek, P. (2026). i-gRINN: a next-generation web server for protein energy network analysis of heterogeneous biomolecular systems with natural language-based data exploration. *Nucleic Acids Research*, gkag516. https://doi.org/10.1093/nar/gkag516
+
+---
+
+## 17 December 2026: system_C (D64A) Simulation Started
+
+### Pre-Simulation Verification
+- `em.gro` verified with correct single-mutant sequence:
+  - Residue 56 = ILE (WT) ✓
+  - Residue 64 = ALA (mutant) ✓
+- No VAL at position 56, no ASP at position 64
+- Double-mutant bug fully corrected before minimization
+
+### Simulation Launch
+- `caffeinate` started to prevent macOS sleep
+- `system_C` production MD (100 ns) launched at ~[TIME]
+- Estimated completion: ~20 December 2026
+
+### Next Steps
+- [ ] 20 December: Run final_analysis_v3.py on system_C
+- [ ] 20 December: Prepare i-gRINN input files (md_20_100ns_191frames.xtc)
+- [ ] 21 December: i-gRINN PEN analysis for system_C
+- [ ] 21-22 December: Three-way comparison (system_A vs system_B vs system_C)
