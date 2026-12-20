@@ -1,0 +1,82 @@
+# This file was created Sun Dec 20 14:35:54 2026
+# Created by:
+#                  :-) GROMACS - gmx rmsf, 2026.4-Homebrew (-:
+# 
+# Executable:   /opt/homebrew/bin/../Cellar/gromacs/2026.4/bin/gmx
+# Data prefix:  /opt/homebrew/bin/../Cellar/gromacs/2026.4
+# Working dir:  /Users/zehrakarakaya/Desktop/molecular-dynamics-workflow/simulations/system_C
+# Command line:
+#   gmx rmsf -s md.tpr -f md.xtc -o final_rmsf.xvg -res
+# gmx rmsf is part of G R O M A C S:
+#
+# Gyas ROwers Mature At Cryogenic Speed
+#
+@    title "RMS fluctuation"
+@    xaxis  label "Residue"
+@    yaxis  label "(nm)"
+@TYPE xy
+   19   0.3904
+   20   0.1962
+   21   0.0902
+   22   0.0751
+   23   0.0511
+   24   0.0503
+   25   0.0649
+   26   0.0667
+   27   0.0487
+   28   0.0494
+   29   0.0521
+   30   0.0492
+   31   0.0543
+   32   0.0553
+   33   0.0792
+   34   0.0798
+   35   0.0780
+   36   0.0869
+   37   0.0874
+   38   0.0699
+   39   0.0520
+   40   0.0638
+   41   0.0851
+   42   0.1088
+   43   0.0823
+   44   0.0828
+   45   0.0905
+   46   0.0740
+   47   0.0580
+   48   0.0517
+   49   0.0492
+   50   0.0427
+   51   0.0441
+   52   0.0473
+   53   0.0623
+   54   0.0942
+   55   0.0714
+   56   0.0960
+   57   0.0906
+   58   0.1164
+   59   0.1382
+   60   0.0884
+   61   0.0769
+   62   0.0741
+   63   0.0958
+   64   0.0802
+   65   0.0498
+   66   0.0442
+   67   0.0447
+   68   0.0391
+   69   0.0379
+   70   0.0384
+   71   0.0522
+   72   0.1221
+   73   0.1194
+   74   0.0991
+   75   0.0507
+   76   0.0365
+   77   0.0431
+   78   0.0558
+   79   0.0528
+   80   0.0486
+   81   0.0499
+   82   0.0519
+   83   0.0758
