@@ -1,0 +1,6 @@
+pen_precomputed/
+*.pickle
+*.pdb
+*.xtc
+*.tar.gz
+initialFilter.pkl
